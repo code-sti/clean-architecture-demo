@@ -2,8 +2,11 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProductController;
 
 
 //users
-Route::get('/users', [\App\Http\Controllers\UserController::class, 'index']);
-Route::post('/users', [\App\Http\Controllers\UserController::class, 'store']);
+Route::apiResource('users', UserController::class);
+//products
+Route::apiResource('products', ProductController::class);

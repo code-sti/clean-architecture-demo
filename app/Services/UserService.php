@@ -2,18 +2,44 @@
 
 namespace App\Services;
 
-use App\Models\User;
-
+use App\Interfaces\UserRepositoryInterface;
+use Illuminate\Support\Facades\Hash;
 
 class UserService
 {
-    public function storeUser(array $data)
+    protected $userRepository;
+
+    public function __construct(UserRepositoryInterface $userRepository)
     {
-        return User::create($data);
+        $this->userRepository = $userRepository;
     }
 
     public function getAllUsers()
     {
-        return User::all();
+        return $this->userRepository->all();
+    }
+
+    public function getUserById($id)
+    {
+        return $this->userRepository->find($id);
+    }
+
+    public function createUser($data)
+    {
+        $data['password'] = Hash::make($data['password']);
+        return $this->userRepository->create($data);
+    }
+
+    public function updateUser($id, $data)
+    {
+        if (isset($data['password'])) {
+            $data['password'] = Hash::make($data['password']);
+        }
+        return $this->userRepository->update($id, $data);
+    }
+
+    public function deleteUser($id)
+    {
+        return $this->userRepository->delete($id);
     }
 }
